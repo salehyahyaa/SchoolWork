@@ -1,40 +1,27 @@
-INCLUDE Irvine32.inc
+INCLUDE D:/irvine/Irvine32.inc
 
-data
-    msg1 BYTE "Initial Values:", 0
-    msg2 BYTE "Changed Values:", 0
-    val1 DWORD 10
-    val2 DWORD 5
+.data
 
 .code
+
 main PROC
-
-    ; Print initial values
-    mov edx, OFFSET msg1
-    call WriteString
-    call Crlf
-
-    mov eax, val1
-    call WriteInt
-    call Crlf
-
-    mov eax, val2
-    call WriteInt
-    call Crlf
-
-    ; Operations
-    mov eax, val1     ; MOV
-    add eax, val2     ; ADD
-    sub eax, 3        ; SUB
-    inc eax           ; INC
-
-    ; Print changed value
-    mov edx, OFFSET msg2
-    call WriteString
-    call Crlf
+    mov ebx, 50
+    mov eax, 100
 
     call WriteInt
-    call Crlf
+    call crlf
+
+    add eax, ebx
+    call WriteInt
+    call crlf
+
+    sub eax, 15
+    call WriteInt
+    call crlf
+
+    inc eax
+    call WriteInt
+    call crlf
 
     exit
 main ENDP
