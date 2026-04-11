@@ -1,29 +1,28 @@
-INCLUDE Irvine32.inc
+INCLUDE D:/irvine/Irvine32.inc
 
 .data
-    msg BYTE "Loop iteration: ", 0
 
 .code
 
-MyLoop PROC
-    mov ecx, 5   ; loop 5 times
+JustAdd10 PROC
+    add eax, 10
+    sub eax, 2
+    inc eax
 
-L1:
-    mov edx, OFFSET msg
-    call WriteString
-
-    mov eax, ecx
     call WriteInt
     call Crlf
 
-    loop L1
-
     ret
-MyLoop ENDP
-
+JustAdd10 ENDP
 
 main PROC
-    call MyLoop
+    mov eax, 1
+    mov ecx, 7
+
+MyLoop:
+    call JustAdd10
+    loop MyLoop
+
     exit
 main ENDP
 
