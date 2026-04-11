@@ -4,24 +4,24 @@ INCLUDE D:/irvine/Irvine32.inc
 
 .code
 
-main PROC
-    mov ebx, 50
-    mov eax, 100
-
-    call WriteInt
-    call crlf
-
-    add eax, ebx
-    call WriteInt
-    call crlf
-
-    sub eax, 15
-    call WriteInt
-    call crlf
-
+JustAdd10 PROC
+    add eax, 10
+    sub eax, 2
     inc eax
+
     call WriteInt
-    call crlf
+    call Crlf
+
+    ret
+JustAdd10 ENDP
+
+main PROC
+    mov eax, 1
+    mov ecx, 7
+
+MyLoop:
+    call JustAdd10
+    loop MyLoop
 
     exit
 main ENDP
